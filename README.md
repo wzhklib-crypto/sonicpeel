@@ -29,6 +29,24 @@ All AI inference runs locally — your audio never leaves the machine. Only sign
 - **Music production** — split stems (vocals, drums, bass, guitar, piano) for remixing and practice
 - **Accessibility** — isolate vocals or instruments to practice along with a track
 
+## Why SonicPeel?
+
+| | SonicPeel | LALAL.ai | Moises | Ultimate Vocal Remover | Spleeter / Demucs CLI |
+|---|---|---|---|---|---|
+| **Runs fully offline** | Yes | No (cloud) | No (cloud) | Yes | Yes |
+| **Audio uploaded to a server** | Never | Yes | Yes | No | No |
+| **Free & open source (MIT)** | Yes | No (paid per minute) | No (free tier + subscription) | Yes (GPL) | Yes |
+| **Graphical interface** | Native macOS app | Web | Web / app | Desktop app | No (command line) |
+| **Chinese UI** | Yes | No | No | No | No |
+| **One track per speaker** | Yes (up to 4) | No | No | No | No |
+| **Overlapping speech separation** | Yes (2 speakers) | Limited | No | Via models | No |
+| **Two speed/quality engines** | Yes (fast + pro) | No | No | Model choice only | No |
+| **Team accounts / usage reporting** | Yes | Yes | Yes | No | No |
+
+**In short:** online tools (LALAL.ai, Moises) require uploading your audio and charge per use — a problem for confidential interviews or broadcast material. Open-source alternatives (UVR, Spleeter/Demucs) run locally but are command-line or music-focused, with no per-speaker separation and no Chinese interface. SonicPeel is the offline, GUI, open-source option built for interview and TV post-production workflows.
+
+> Honest note: SonicPeel is macOS-only, CPU-based, and does not bundle model weights. If you need Windows, GPU batch processing, or CLI music stems, UVR or Demucs may fit better.
+
 ## Repository layout
 
 ```
