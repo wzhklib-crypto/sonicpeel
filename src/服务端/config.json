@@ -1,0 +1,6 @@
+{
+  "host": "0.0.0.0",
+  "port": 8899,
+  "admin_password": "CHANGE_ME_ADMIN_PASSWORD",
+  "token_days": 30
+}

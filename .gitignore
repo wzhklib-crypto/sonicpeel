@@ -1,0 +1,29 @@
+# 模型权重与运行时（体积大，不入库）
+*.onnx
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.wav
+*.mp3
+*.mp4
+engine/
+*.app/
+*.dmg
+
+# 本地状态与凭据
+auth.json
+pending_events.json
+*_token*
+.env
+
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# 构建产物
+build/
+dist/
+*.dmg

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SonicPeel 管理后台</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#1c2430; --sub:#7a8699; --line:#e6eaf0;
+    --accent:#1d9e75; --accent-soft:#e1f5ee; --danger:#e24b4a; --danger-soft:#fceceb;
+    --warn:#ba7517; --warn-soft:#faeeda; --blue:#378add; --blue-soft:#e6f1fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  .hidden{display:none!important}
+  /* 登录 */
+  #login{display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .login-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    width:360px;padding:36px;box-shadow:0 8px 30px rgba(20,40,60,.06)}
+  .login-card h1{font-size:20px;font-weight:600;margin-bottom:6px}
+  .login-card p{color:var(--sub);font-size:13px;margin-bottom:24px}
+  .login-card .logo{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .login-card .logo svg{width:24px;height:24px}
+  label{display:block;font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:500}
+  input[type=text],input[type=password]{width:100%;padding:11px 13px;border:1px solid var(--line);
+    border-radius:9px;font-size:14px;outline:none;background:#fff}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  button{cursor:pointer;font-family:inherit;font-size:14px;border:none;border-radius:9px;font-weight:500}
+  .btn-primary{width:100%;padding:12px;background:var(--accent);color:#fff;margin-top:18px}
+  .btn-primary:hover{background:#0f6e56}
+  .err{color:var(--danger);font-size:12px;margin-top:10px;min-height:16px}
+  /* 主界面 */
+  #app{max-width:1080px;margin:0 auto;padding:28px 24px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  header h1{font-size:22px;font-weight:600}
+  header h1 span{color:var(--accent)}
+  .logout{padding:8px 14px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+  .logout:hover{border-color:var(--danger);color:var(--danger)}
+  .tabs{display:flex;gap:6px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+  .tab{padding:10px 18px;color:var(--sub);background:none;border-radius:0;border-bottom:2px solid transparent}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  /* 统计卡 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .stat .k{font-size:12px;color:var(--sub);margin-bottom:8px}
+  .stat .v{font-size:28px;font-weight:600;line-height:1}
+  .stat .v small{font-size:13px;color:var(--sub);font-weight:400;margin-left:4px}
+  /* 表格 */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panel-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .panel-head h2{font-size:15px;font-weight:600}
+  .panel-head .sub{font-size:12px;color:var(--sub)}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12px;color:var(--sub);font-weight:500;padding:12px 16px;background:#fafbfc;border-bottom:1px solid var(--line)}
+  td{padding:13px 16px;border-bottom:1px solid #f0f2f5;font-size:13px;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfc}
+  .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+  .badge.on{background:var(--accent-soft);color:var(--accent)}
+  .badge.off{background:var(--danger-soft);color:var(--danger)}
+  .badge.offline{background:var(--warn-soft);color:var(--warn)}
+  .badge.k-login{background:var(--blue-soft);color:var(--blue)}
+  .badge.k-usage{background:var(--accent-soft);color:var(--accent)}
+  .act{padding:6px 11px;font-size:12px;margin-right:6px}
+  .btn-toggle{background:var(--warn-soft);color:var(--warn)}
+  .btn-toggle.enable{background:var(--accent-soft);color:var(--accent)}
+  .btn-del{background:var(--danger-soft);color:var(--danger)}
+  .file-name{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .muted{color:var(--sub)}
+  .empty{padding:48px;text-align:center;color:var(--sub)}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);
+    color:#fff;padding:12px 22px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+  .toast.show{opacity:1}
+  .filter{display:flex;gap:10px;align-items:center}
+  select{padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;outline:none}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1d9e75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>
+      </svg>
+    </div>
+    <h1>SonicPeel 管理后台</h1>
+    <p>团队授权与用量统计</p>
+    <label>管理员密码</label>
+    <input type="password" id="adminPw" placeholder="输入管理员密码" autocomplete="current-password">
+    <button class="btn-primary" id="loginBtn">登 录</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>SonicPeel <span>管理后台</span></h1>
+    <button class="logout" id="logoutBtn">退出</button>
+  </header>
+  <div class="tabs">
+    <button class="tab active" data-tab="overview">总览</button>
+    <button class="tab" data-tab="users">成员管理</button>
+    <button class="tab" data-tab="events">使用记录</button>
+  </div>
+
+  <div id="tab-overview">
+    <div class="stats">
+      <div class="stat"><div class="k">团队总人数</div><div class="v" id="s-users">–</div></div>
+      <div class="stat"><div class="k">在用成员</div><div class="v" id="s-active">–</div></div>
+      <div class="stat"><div class="k">累计登录</div><div class="v" id="s-login">–</div></div>
+      <div class="stat"><div class="k">今日登录</div><div class="v" id="s-today">–</div></div>
+      <div class="stat"><div class="k">处理文件</div><div class="v" id="s-files">–</div></div>
+      <div class="stat"><div class="k">累计分离时长</div><div class="v" id="s-secs">–</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>快速说明</h2></div>
+      <div style="padding:20px;color:var(--sub);font-size:13px;line-height:1.9">
+        · 成员在 SonicPeel 里自行注册账号后即可登录使用。<br>
+        · 「成员管理」里可以看到每个人的登录次数、分离次数和累计时长，并可随时停用或删除。<br>
+        · 停用后，该成员立即无法登录；已登录的客户端下次校验时也会被挡住。<br>
+        · 「使用记录」里能看到谁、什么时候处理了哪个文件，<span class="badge offline">补传</span> 表示当时断网、恢复联网后才上传的记录。
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-users" class="hidden">
+    <div class="panel">
+      <div class="panel-head"><h2>成员列表</h2><span class="sub" id="users-count"></span></div>
+      <table>
+        <thead><tr><th>成员</th><th>账号</th><th>状态</th><th>注册时间</th><th>最后登录</th><th>登录/分离</th><th>累计时长</th><th>操作</th></tr></thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab-events" class="hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>使用记录</h2>
+        <div class="filter">
+          <select id="eventUser"><option value="">全部成员</option></select>
+          <select id="eventKind"><option value="">全部类型</option><option value="login">登录</option><option value="usage">分离</option></select>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>时间</th><th>成员</th><th>类型</th><th>详情</th></tr></thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '';  // 同源
+let ADMIN_TOKEN = sessionStorage.getItem('sp_admin_token') || '';
+
+function api(path, body){
+  return fetch(API + path, {
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-Admin-Token':ADMIN_TOKEN},
+    body:JSON.stringify(body||{})
+  }).then(r=>r.json());
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function fmtDur(sec){
+  sec=Number(sec)||0;
+  if(sec<60) return Math.round(sec)+' 秒';
+  if(sec<3600) return (sec/60).toFixed(1)+' 分钟';
+  return (sec/3600).toFixed(1)+' 小时';
+}
+function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+
+// ---------- 登录 ----------
+async function doLogin(){
+  const pw=document.getElementById('adminPw').value;
+  const err=document.getElementById('loginErr'); err.textContent='';
+  const r=await api('/api/admin/login',{password:pw});
+  if(!r.ok){err.textContent=r.error||'登录失败';return;}
+  ADMIN_TOKEN=r.admin_token; sessionStorage.setItem('sp_admin_token',ADMIN_TOKEN);
+  showApp();
+}
+document.getElementById('loginBtn').onclick=doLogin;
+document.getElementById('adminPw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('logoutBtn').onclick=()=>{
+  sessionStorage.removeItem('sp_admin_token');ADMIN_TOKEN='';
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+};
+
+async function verify(){
+  if(!ADMIN_TOKEN)return false;
+  const r=await api('/api/admin/overview',{});
+  return !!r.ok;
+}
+
+function showApp(){
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  loadOverview(); loadUsers(); loadEvents();
+}
+
+// ---------- Tab ----------
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const name=t.dataset.tab;
+    ['overview','users','events'].forEach(n=>document.getElementById('tab-'+n).classList.toggle('hidden',n!==name));
+    if(name==='overview')loadOverview();
+    if(name==='users')loadUsers();
+    if(name==='events')loadEvents();
+  };
+});
+
+// ---------- 总览 ----------
+async function loadOverview(){
+  const r=await api('/api/admin/overview',{});
+  if(!r.ok)return;
+  document.getElementById('s-users').textContent=r.total_users;
+  document.getElementById('s-active').textContent=r.active_users;
+  document.getElementById('s-login').textContent=r.login_count;
+  document.getElementById('s-today').textContent=r.today_logins;
+  document.getElementById('s-files').textContent=r.files_processed;
+  document.getElementById('s-secs').innerHTML=fmtDur(r.total_seconds);
+}
+
+// ---------- 成员 ----------
+async function loadUsers(){
+  const r=await api('/api/admin/users',{});
+  if(!r.ok)return;
+  const tb=document.getElementById('users-body');
+  document.getElementById('users-count').textContent='共 '+r.users.length+' 人';
+  if(!r.users.length){tb.innerHTML='<tr><td colspan="8" class="empty">还没有成员</td></tr>';}
+  else{
+    tb.innerHTML=r.users.map(u=>`
+      <tr>
+        <td><b>${esc(u.display_name)}</b></td>
+        <td class="muted">${esc(u.username)}</td>
+        <td><span class="badge ${u.disabled?'off':'on'}">${u.disabled?'已停用':'正常'}</span></td>
+        <td class="muted">${esc(u.created_at)}</td>
+        <td class="muted">${esc(u.last_login)}</td>
+        <td>${u.login_count} / ${u.usage_count}</td>
+        <td>${fmtDur(u.total_seconds)}</td>
+        <td>
+          <button class="act btn-toggle ${u.disabled?'enable':''}" onclick="toggleUser(${u.id},${u.disabled?'false':'true'})">${u.disabled?'启用':'停用'}</button>
+          <button class="act btn-del" onclick="delUser(${u.id},'${esc(u.display_name)}')">删除</button>
+        </td>
+      </tr>`).join('');
+  }
+  // 填充成员下拉
+  const sel=document.getElementById('eventUser');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">全部成员</option>'+r.users.map(u=>`<option value="${u.id}">${esc(u.display_name)}</option>`).join('');
+  sel.value=cur;
+}
+async function toggleUser(id,disable){
+  const r=await api('/api/admin/user/toggle',{user_id:id,disabled:disable});
+  if(r.ok){toast(disable?'已停用':'已启用');loadUsers();loadOverview();}
+  else toast(r.error||'操作失败');
+}
+async function delUser(id,name){
+  if(!confirm('确定删除成员「'+name+'」？\n该成员的所有使用记录也会一并删除，且无法恢复。'))return;
+  const r=await api('/api/admin/user/delete',{user_id:id});
+  if(r.ok){toast('已删除');loadUsers();loadOverview();loadEvents();}
+  else toast(r.error||'删除失败');
+}
+
+// ---------- 事件 ----------
+async function loadEvents(){
+  const uid=document.getElementById('eventUser').value;
+  const kind=document.getElementById('eventKind').value;
+  const body={limit:200};
+  if(uid)body.user_id=Number(uid);
+  const r=await api('/api/admin/events',body);
+  if(!r.ok)return;
+  let list=r.events;
+  if(kind)list=list.filter(e=>e.kind===kind);
+  const tb=document.getElementById('events-body');
+  if(!list.length){tb.innerHTML='<tr><td colspan="4" class="empty">暂无记录</td></tr>';return;}
+  tb.innerHTML=list.map(e=>{
+    let detail='';
+    if(e.kind==='login'){
+      detail='客户端: '+esc(e.payload.client||'mac');
+    }else{
+      const p=e.payload||{};
+      const f=p.file_name?`<span class="file-name" title="${esc(p.file_name)}">${esc(p.file_name)}</span>`:'<span class="muted">—</span>';
+      detail=f+'　'+fmtDur(p.duration_sec)+
+        (p.stems&&p.stems.length?'　'+esc(p.stems.join('/')):'')+
+        (p.diarize?'　<span class="badge k-usage">分人</span>':'');
+    }
+    return `<tr>
+      <td class="muted">${esc(e.occurred_at)} ${e.offline?'<span class="badge offline">补传</span>':''}</td>
+      <td>${esc(e.username)}</td>
+      <td><span class="badge k-${e.kind}">${e.kind==='login'?'登录':'分离'}</span></td>
+      <td>${detail}</td>
+    </tr>`;
+  }).join('');
+}
+document.getElementById('eventUser').onchange=loadEvents;
+document.getElementById('eventKind').onchange=loadEvents;
+
+// ---------- 启动 ----------
+(async function(){
+  const ok=await verify();
+  if(ok)showApp();
+})();
+</script>
+</body>
+</html>
