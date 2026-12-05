@@ -158,7 +158,7 @@ func engine() -> Engine {
                       isBundled: true)
     }
     // 开发态：工程目录里的原环境
-    let dev = URL(fileURLWithPath: "/Users/imacpro-12/WorkBuddy/2026-11-30-15-03-55")
+    let dev = URL(fileURLWithPath: "/path/to/SonicPeel-dev")
     let pkg = dev.appendingPathComponent("sfx-separator-pkg")
     return Engine(appDir: pkg,
                   pyDemucs: pkg.appendingPathComponent(".venv/bin/python"),

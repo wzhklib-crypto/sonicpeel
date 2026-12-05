@@ -141,7 +141,7 @@ glass.wantsLayer = true
 content.addSubview(glass)
 
 // 彩色磨砂玻璃底纹（半透明叠在真玻璃上，保证干净通透 + 深色文字可读）
-let tintPath = "/Users/imacpro-12/WorkBuddy/2026-11-30-15-03-55/glass_bg_panel.png"
+let tintPath = "/path/to/SonicPeel-dev/glass_bg_panel.png"
 let tint = NSImageView(frame: content.bounds)
 tint.image = NSImage(contentsOfFile: tintPath)
 tint.imageScaling = .scaleAxesIndependently
@@ -169,7 +169,7 @@ func addSection(height h: CGFloat, build: (Section) -> Void) -> Section {
 
 // ---------- ① 标题 ----------
 addSection(height: 92) { s in
-    let iconPath = "/Users/imacpro-12/WorkBuddy/2026-11-30-15-03-55/sonicpeel_icon.jpg"
+    let iconPath = "/path/to/SonicPeel-dev/sonicpeel_icon.jpg"
     let icon = NSImageView(frame: NSRect(x: 0, y: 20, width: 52, height: 52))
     icon.image = NSImage(contentsOfFile: iconPath)
     icon.imageScaling = .scaleProportionallyUpOrDown
