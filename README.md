@@ -25,7 +25,7 @@ All AI inference runs locally — your audio never leaves the machine. Only sign
 
 - **Karaoke & instrumentals** — remove vocals from a song to get a clean backing / karaoke track
 - **Podcast & interview editing** — isolate each speaker into their own track, even when two people talk at once
-- **Film & TV post-production** — extract sound effects or dialogue from mixed footage
+- **Video & film post-production** — extract sound effects or dialogue from mixed footage
 - **Music production** — split stems (vocals, drums, bass, guitar, piano) for remixing and practice
 - **Accessibility** — isolate vocals or instruments to practice along with a track
 
@@ -43,7 +43,7 @@ All AI inference runs locally — your audio never leaves the machine. Only sign
 | **Two speed/quality engines** | Yes (fast + pro) | No | No | Model choice only | No |
 | **Team accounts / usage reporting** | Yes | Yes | Yes | No | No |
 
-**In short:** online tools (LALAL.ai, Moises) require uploading your audio and charge per use — a problem for confidential interviews or broadcast material. Open-source alternatives (UVR, Spleeter/Demucs) run locally but are command-line or music-focused, with no per-speaker separation and no Chinese interface. SonicPeel is the offline, GUI, open-source option built for interview and TV post-production workflows.
+**In short:** online tools (LALAL.ai, Moises) require uploading your audio and charge per use — a problem for confidential interviews or internal material. Open-source alternatives (UVR, Spleeter/Demucs) run locally but are command-line or music-focused, with no per-speaker separation and no Chinese interface. SonicPeel is the offline, GUI, open-source option built for interview and video post-production workflows.
 
 > Honest note: SonicPeel is macOS-only, CPU-based, and does not bundle model weights. If you need Windows, GPU batch processing, or CLI music stems, UVR or Demucs may fit better.
 
