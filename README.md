@@ -4,7 +4,7 @@
   <img src="assets/demo.gif" alt="SonicPeel splitting one mixed waveform into vocals, accompaniment and effects" width="800">
 </p>
 
-Offline audio source separation for macOS. Split any video or audio into **vocals / accompaniment / sound effects**, and optionally break interviews into one track per speaker.
+**SonicPeel is an offline vocal remover and audio source separation tool for macOS.** It splits any song, video, or recording into **vocals, accompaniment (music), and sound effects** — fully on-device, with no upload. It also works as a local stem splitter and speaker diarization tool: interviews can be separated into one track per speaker. Think of it as a privacy-first, offline alternative to online vocal removers, stem splitters, and karaoke generators.
 
 All AI inference runs locally — your audio never leaves the machine. Only sign-in and usage reporting require a network connection.
 
@@ -12,13 +12,22 @@ All AI inference runs locally — your audio never leaves the machine. Only sign
 
 ## Features
 
-- **Three-stem separation** — one-click split into vocals, accompaniment (music), and sound effects
+- **Three-stem separation** — one-click split into vocals, accompaniment (music), and sound effects (local stem splitter, no cloud)
 - **Speaker diarization** — automatically detects speakers and exports one track per person (up to 4; overlapping speech from 2 speakers can be genuinely separated)
 - **Dual engines**:
   - **Fast** (default): Demucs + Bandit + CAM++, ~7–8× realtime
   - **Pro**: BS-RoFormer 6-stem + Bandit + ERes2NetV2 + MossFormer2, ~12–15× realtime; can further split drums / bass / guitar / piano
 - **Native glass UI** — Swift + AppKit, drag-and-drop; results land in a `_sfx` folder next to the source file
+- **Offline & private** — AI vocal separation runs entirely on your Mac; audio is never uploaded
 - **Team system** — sign-up / sign-in, cloud usage reporting, member disable / delete
+
+## Use cases
+
+- **Karaoke & instrumentals** — remove vocals from a song to get a clean backing / karaoke track
+- **Podcast & interview editing** — isolate each speaker into their own track, even when two people talk at once
+- **Film & TV post-production** — extract sound effects or dialogue from mixed footage
+- **Music production** — split stems (vocals, drums, bass, guitar, piano) for remixing and practice
+- **Accessibility** — isolate vocals or instruments to practice along with a track
 
 ## Repository layout
 
@@ -79,6 +88,10 @@ The server is a single file with zero dependencies. See [src/server/DEPLOYMENT.m
 - CPU inference; no batch queue
 - Up to 4 speakers
 - Only audio is exported — no video with vocals removed
+
+## Keywords
+
+offline vocal remover, AI vocal separator, audio source separation, stem splitter, stem separation, remove vocals from song, karaoke maker, instrumental generator, on-device audio processing, local audio separation, no-upload audio editor, macOS audio tool, speaker diarization, interview speaker separation, Demucs GUI, BS-RoFormer, Bandit, MossFormer2
 
 ## License
 
