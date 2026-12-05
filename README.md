@@ -1,5 +1,9 @@
 # SonicPeel
 
+<p align="center">
+  <img src="assets/demo.gif" alt="SonicPeel splitting one mixed waveform into vocals, accompaniment and effects" width="800">
+</p>
+
 Offline audio source separation for macOS. Split any video or audio into **vocals / accompaniment / sound effects**, and optionally break interviews into one track per speaker.
 
 All AI inference runs locally — your audio never leaves the machine. Only sign-in and usage reporting require a network connection.
