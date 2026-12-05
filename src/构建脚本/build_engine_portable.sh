@@ -6,7 +6,7 @@
 #   （工作区里应有 sfx-separator-pkg/.venv、.venv-diarize、diarize_split.py、3D-Speaker、SonicPeel.app）
 #
 # 依赖：两份 Python 3.11 venv 已经装好、modelscope 模型已下载到 ~/.cache/modelscope。
-# 说明：本脚本是原 tools/build_engine.sh 的可移植版，唯一区别是不再写死 /Users/imacpro-12/...
+# 说明：本脚本是原 tools/build_engine.sh 的可移植版，唯一区别是不再写死 /Users/YOUR_USER/...
 
 set -euo pipefail
 

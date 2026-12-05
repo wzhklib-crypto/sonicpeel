@@ -1,9 +1,9 @@
 #!/bin/bash
 # 把 Python 运行时 + 依赖 + 模型塞进 SonicPeel.app/Contents/Resources/engine
 set -euo pipefail
-ROOT="/Users/imacpro-12/WorkBuddy/2026-11-30-15-03-55"
+ROOT="$HOME/SonicPeel-dev"
 APP="$ROOT/SonicPeel.app/Contents/Resources/engine"
-PYSRC="/Users/imacpro-12/.local/share/uv/python/cpython-3.11.17-macos-x86_64-none"
+PYSRC="$HOME/.local/share/uv/python/cpython-3.11.17-macos-x86_64-none"
 DEMUC_VENV="$ROOT/sfx-separator-pkg/.venv"
 DIA_VENV="$ROOT/.venv-diarize"
 PKG="$ROOT/sfx-separator-pkg"
